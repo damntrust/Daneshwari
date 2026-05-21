@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daneshwari S — Zoho Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue-deep:   #0a2463;
+  --blue-mid:    #1e4db7;
+  --blue-light:  #3a86ff;
+  --blue-pale:   #dbeafe;
+  --blue-mist:   #eff6ff;
+  --white:       #ffffff;
+  --off-white:   #f8fafc;
+  --text-dark:   #0f172a;
+  --text-mid:    #334155;
+  --text-soft:   #64748b;
+  --border:      #e2e8f0;
+  --border-blue: #bfdbfe;
+  --shadow-sm:   0 1px 3px rgba(10,36,99,0.08), 0 1px 2px rgba(10,36,99,0.06);
+  --shadow-md:   0 4px 16px rgba(10,36,99,0.10), 0 2px 6px rgba(10,36,99,0.07);
+  --shadow-lg:   0 12px 40px rgba(10,36,99,0.13), 0 4px 12px rgba(10,36,99,0.08);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--white);
+  color: var(--text-dark);
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--off-white); }
+::-webkit-scrollbar-thumb { background: var(--blue-light); border-radius: 99px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 6vw;
+  background: rgba(255,255,255,0.93);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 20px rgba(10,36,99,0.06);
+}
+.nav-logo { display: flex; align-items: center; gap: 0.7rem; }
+.nav-monogram {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 700;
+}
+.nav-name { font-size: 0.9rem; font-weight: 600; color: var(--blue-deep); }
+nav ul { list-style: none; display: flex; gap: 0.3rem; }
+nav a {
+  text-decoration: none; color: var(--text-soft);
+  font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em;
+  padding: 0.4rem 0.9rem; border-radius: 6px; transition: all 0.2s;
+}
+nav a:hover { color: var(--blue-mid); background: var(--blue-mist); }
+.nav-cta {
+  background: var(--blue-mid) !important; color: white !important;
+  padding: 0.45rem 1.1rem !important; border-radius: 7px !important;
+}
+.nav-cta:hover { background: var(--blue-deep) !important; color: white !important; }
+
+/* HERO */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding: 7rem 6vw 5rem; position: relative; overflow: hidden;
+  background: linear-gradient(160deg, var(--white) 55%, var(--blue-mist) 100%);
+}
+.hero-circle-1 {
+  position: absolute; width: 520px; height: 520px;
+  border-radius: 50%; border: 1px solid var(--border-blue);
+  top: -100px; right: -120px; opacity: 0.5;
+  animation: spin-slow 30s linear infinite;
+}
+.hero-circle-2 {
+  position: absolute; width: 340px; height: 340px;
+  border-radius: 50%; border: 1px dashed var(--border-blue);
+  top: -20px; right: -10px; opacity: 0.4;
+  animation: spin-slow 22s linear infinite reverse;
+}
+@keyframes spin-slow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+.hero-dots {
+  position: absolute; right: 5vw; bottom: 6rem;
+  width: 160px; height: 160px;
+  background-image: radial-gradient(circle, var(--border-blue) 1.5px, transparent 1.5px);
+  background-size: 20px 20px; opacity: 0.7;
+}
+.hero-inner {
+  display: grid; grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem; align-items: center;
+  max-width: 1140px; width: 100%;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--blue-pale); color: var(--blue-mid);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 0.35rem 0.9rem;
+  border-radius: 99px; margin-bottom: 1.4rem;
+  opacity: 0; animation: rise 0.7s 0.1s forwards;
+}
+.hero-tag span {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--blue-light); animation: blink 1.8s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 5.5vw, 5rem); font-weight: 700;
+  line-height: 1.05; color: var(--blue-deep); margin-bottom: 0.5rem;
+  opacity: 0; animation: rise 0.7s 0.25s forwards;
+}
+.hero h1 em { font-style: italic; color: var(--blue-light); }
+.hero-role {
+  font-size: 1.05rem; font-weight: 500; color: var(--text-mid);
+  margin-bottom: 1.4rem; opacity: 0; animation: rise 0.7s 0.4s forwards;
+}
+.hero-desc {
+  color: var(--text-soft); font-size: 0.97rem;
+  max-width: 440px; line-height: 1.8; margin-bottom: 2.4rem;
+  opacity: 0; animation: rise 0.7s 0.55s forwards;
+}
+.hero-btns {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  opacity: 0; animation: rise 0.7s 0.7s forwards;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.7rem; border-radius: 8px;
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 0.03em;
+  text-decoration: none; cursor: pointer; transition: all 0.22s;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue-mid), var(--blue-deep));
+  color: white; box-shadow: 0 4px 16px rgba(30,77,183,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(30,77,183,0.38); }
+.btn-outline { border: 1.5px solid var(--blue-mid); color: var(--blue-mid); background: transparent; }
+.btn-outline:hover { background: var(--blue-mist); transform: translateY(-2px); }
+.hero-stats {
+  display: flex; gap: 2.5rem; margin-top: 2.8rem;
+  padding-top: 2rem; border-top: 1px solid var(--border);
+  opacity: 0; animation: rise 0.7s 0.85s forwards;
+}
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 700; color: var(--blue-deep); line-height: 1;
+}
+.stat-label { font-size: 0.72rem; color: var(--text-soft); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.2rem; }
+.hero-card-side { opacity: 0; animation: rise 0.9s 0.5s forwards; }
+.profile-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg);
+}
+.card-header {
+  background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+  padding: 2.5rem 2rem 2.2rem; position: relative; overflow: hidden; text-align: center;
+}
+.card-header::before {
+  content:''; position:absolute; width:200px; height:200px;
+  border-radius:50%; border:1px solid rgba(255,255,255,0.12); top:-60px; right:-60px;
+}
+.card-avatar {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); border: 3px solid rgba(255,255,255,0.4);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 700;
+  color: white; margin: 0 auto 1rem; position: relative; z-index: 1;
+}
+.card-name { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; color:white; position:relative; z-index:1; }
+.card-sub { font-size:0.78rem; color:rgba(255,255,255,0.75); position:relative; z-index:1; margin-top:0.2rem; }
+.avail-badge {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: #ecfdf5; color: #059669; font-size: 0.73rem; font-weight: 600;
+  padding: 0.5rem 1rem; border-radius: 8px; margin: 1rem 1.5rem 0.5rem;
+  border: 1px solid #d1fae5;
+}
+.avail-dot { width:7px; height:7px; border-radius:50%; background:#10b981; animation:blink 1.8s infinite; }
+.card-body { padding: 0.5rem 1.5rem 1.5rem; }
+.card-row {
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 0.7rem 0; border-bottom: 1px solid var(--border); font-size: 0.85rem;
+}
+.card-row:last-child { border-bottom: none; }
+.card-row-icon {
+  width: 30px; height: 30px; border-radius: 7px;
+  background: var(--blue-mist); display: flex; align-items: center;
+  justify-content: center; font-size: 0.85rem; flex-shrink: 0;
+}
+.card-row-label { font-size: 0.68rem; color: var(--text-soft); }
+.card-row-value { font-size: 0.88rem; font-weight: 500; color: var(--text-dark); }
+@keyframes rise { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+/* SECTIONS */
+.section { padding: 6rem 6vw; max-width: 1200px; margin: 0 auto; }
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--blue-mid); margin-bottom: 0.6rem;
+}
+.section-eyebrow::before { content:''; width:20px; height:2px; background:var(--blue-light); border-radius:99px; }
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700;
+  color: var(--blue-deep); margin-bottom: 0.5rem; line-height: 1.15;
+}
+.section-sub { color: var(--text-soft); font-size: 0.95rem; max-width: 520px; margin-bottom: 3.5rem; }
+.stripe { width:48px; height:3px; background:linear-gradient(90deg,var(--blue-mid),var(--blue-light)); border-radius:99px; margin:1rem 0 1.6rem; }
+
+/* ABOUT */
+.about-wrap { display:grid; grid-template-columns:1.3fr 1fr; gap:4rem; align-items:start; }
+.about-p { color:var(--text-mid); font-size:0.97rem; line-height:1.85; margin-bottom:1.2rem; }
+.about-p strong { color:var(--blue-deep); font-weight:600; }
+.info-chips { display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:1.5rem; }
+.chip {
+  display:inline-flex; align-items:center; gap:0.4rem;
+  background:var(--blue-mist); color:var(--blue-mid);
+  font-size:0.78rem; font-weight:500; padding:0.38rem 0.85rem;
+  border-radius:99px; border:1px solid var(--border-blue);
+}
+.info-stack { display:flex; flex-direction:column; gap:0.9rem; }
+.info-tile {
+  background:white; border:1px solid var(--border); border-radius:12px;
+  padding:1.1rem 1.3rem; display:flex; align-items:center; gap:1rem;
+  box-shadow:var(--shadow-sm); transition:all 0.22s;
+}
+.info-tile:hover { border-color:var(--blue-light); box-shadow:var(--shadow-md); transform:translateX(4px); }
+.tile-icon {
+  width:40px; height:40px; border-radius:10px;
+  background:linear-gradient(135deg,var(--blue-pale),var(--blue-mist));
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; flex-shrink:0; border:1px solid var(--border-blue);
+}
+.tile-label { font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-soft); margin-bottom:0.15rem; }
+.tile-value { font-size:0.9rem; font-weight:600; color:var(--text-dark); }
+
+/* SKILLS */
+.skills-bg { background:var(--off-white); }
+.skills-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:1.2rem; }
+.skill-tile {
+  background:white; border:1px solid var(--border); border-radius:14px;
+  padding:1.5rem 1.4rem 1.3rem; transition:all 0.25s; box-shadow:var(--shadow-sm);
+}
+.skill-tile:hover { border-color:var(--blue-light); box-shadow:var(--shadow-md); transform:translateY(-5px); }
+.sk-icon { font-size:2rem; margin-bottom:0.9rem; }
+.sk-name { font-size:0.97rem; font-weight:600; color:var(--blue-deep); margin-bottom:0.2rem; }
+.sk-cat { font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--blue-light); margin-bottom:1rem; }
+.sk-bar-bg { height:4px; background:var(--border); border-radius:99px; overflow:hidden; }
+.sk-bar { height:100%; border-radius:99px; background:linear-gradient(90deg,var(--blue-mid),var(--blue-light)); width:0; transition:width 1.3s cubic-bezier(0.4,0,0.2,1); }
+.sk-pct { font-size:0.7rem; font-weight:600; color:var(--text-soft); margin-top:0.45rem; text-align:right; }
+
+/* EXPERIENCE */
+.exp-grid { display:grid; gap:1.5rem; }
+.exp-card {
+  background:white; border:1px solid var(--border); border-radius:16px;
+  padding:2rem 2.2rem; box-shadow:var(--shadow-sm);
+  display:grid; grid-template-columns:auto 1fr; gap:1.5rem; align-items:start;
+  transition:all 0.25s; position:relative; overflow:hidden;
+}
+.exp-card::before {
+  content:''; position:absolute; left:0; top:0; bottom:0;
+  width:4px; background:linear-gradient(to bottom,var(--blue-mid),var(--blue-light));
+  border-radius:4px 0 0 4px; opacity:0; transition:opacity 0.25s;
+}
+.exp-card:hover { border-color:var(--blue-light); box-shadow:var(--shadow-md); transform:translateX(4px); }
+.exp-card:hover::before { opacity:1; }
+.exp-icon-wrap {
+  width:52px; height:52px; border-radius:13px;
+  background:linear-gradient(135deg,var(--blue-pale),var(--blue-mist));
+  border:1px solid var(--border-blue); display:flex; align-items:center;
+  justify-content:center; font-size:1.5rem; flex-shrink:0;
+}
+.exp-meta { font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--blue-light); font-weight:600; margin-bottom:0.3rem; }
+.exp-title { font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:700; color:var(--blue-deep); margin-bottom:0.2rem; }
+.exp-company { font-size:0.85rem; color:var(--text-soft); margin-bottom:0.8rem; }
+.exp-desc { font-size:0.9rem; color:var(--text-mid); line-height:1.75; }
+.exp-tags { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1rem; }
+.exp-tag {
+  font-size:0.72rem; font-weight:500; padding:0.28rem 0.7rem;
+  border-radius:99px; background:var(--blue-mist); color:var(--blue-mid); border:1px solid var(--border-blue);
+}
+
+/* PROJECTS */
+.projects-bg { background: var(--off-white); }
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.6rem; }
+
+.project-card {
+  background: white; border: 1px solid var(--border); border-radius: 20px;
+  overflow: hidden; box-shadow: var(--shadow-sm); transition: all 0.28s;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.project-card:hover { border-color: var(--blue-light); box-shadow: var(--shadow-lg); transform: translateY(-6px); }
+
+.project-card-banner {
+  height: 8px;
+  background: linear-gradient(90deg, var(--blue-deep), var(--blue-mid), var(--blue-light));
+}
+.project-card-banner.green { background: linear-gradient(90deg, #065f46, #059669, #34d399); }
+.project-card-banner.indigo { background: linear-gradient(90deg, #3730a3, #6366f1, #a5b4fc); }
+
+.project-card-body { padding: 1.8rem 1.8rem 1.5rem; flex: 1; display: flex; flex-direction: column; }
+
+.project-type-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.1em; padding: 0.28rem 0.7rem; border-radius: 99px;
+  margin-bottom: 1.1rem; width: fit-content;
+}
+.project-type-badge.crm { background: var(--blue-pale); color: var(--blue-mid); border: 1px solid var(--border-blue); }
+.project-type-badge.commerce { background: #d1fae5; color: #059669; border: 1px solid #a7f3d0; }
+.project-type-badge.commerce-fashion { background: #ede9fe; color: #7c3aed; border: 1px solid #ddd6fe; }
+
+.project-icon-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+.project-icon {
+  width: 56px; height: 56px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.7rem; flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+.project-icon.blue-bg { background: linear-gradient(135deg, var(--blue-pale), var(--blue-mist)); border-color: var(--border-blue); }
+.project-icon.green-bg { background: linear-gradient(135deg, #d1fae5, #ecfdf5); border-color: #a7f3d0; }
+.project-icon.purple-bg { background: linear-gradient(135deg, #ede9fe, #faf5ff); border-color: #ddd6fe; }
+
+.project-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem; font-weight: 700; color: var(--blue-deep); line-height: 1.2;
+}
+
+.project-company {
+  font-size: 0.78rem; color: var(--text-soft); margin-top: 0.1rem;
+}
+
+.project-desc {
+  font-size: 0.88rem; color: var(--text-mid); line-height: 1.75;
+  margin-bottom: 1.3rem; flex: 1;
+}
+
+.project-features {
+  display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1.4rem;
+}
+.project-feature {
+  display: flex; align-items: flex-start; gap: 0.6rem;
+  font-size: 0.82rem; color: var(--text-mid);
+}
+.project-feature-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--blue-light); flex-shrink: 0; margin-top: 0.45rem;
+}
+.project-feature-dot.green { background: #10b981; }
+.project-feature-dot.purple { background: #8b5cf6; }
+
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.project-tag {
+  font-size: 0.7rem; font-weight: 500; padding: 0.25rem 0.65rem;
+  border-radius: 99px;
+}
+.project-tag.blue { background: var(--blue-mist); color: var(--blue-mid); border: 1px solid var(--border-blue); }
+.project-tag.green { background: #ecfdf5; color: #059669; border: 1px solid #d1fae5; }
+.project-tag.purple { background: #f5f3ff; color: #7c3aed; border: 1px solid #ede9fe; }
+
+/* EDUCATION */
+.edu-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+.edu-card {
+  background:white; border:1px solid var(--border); border-radius:18px;
+  padding:2rem; box-shadow:var(--shadow-sm); transition:all 0.25s;
+}
+.edu-card.featured {
+  border-color:var(--blue-light);
+  background:linear-gradient(160deg,var(--white) 70%,var(--blue-mist) 100%);
+}
+.edu-card:hover { box-shadow:var(--shadow-md); transform:translateY(-5px); }
+.edu-badge {
+  display:inline-flex; align-items:center; gap:0.4rem;
+  font-size:0.68rem; font-weight:600; text-transform:uppercase;
+  letter-spacing:0.1em; padding:0.28rem 0.7rem; border-radius:99px; margin-bottom:1.2rem;
+}
+.edu-badge.done { background:#ecfdf5; color:#059669; border:1px solid #d1fae5; }
+.edu-badge.ongoing { background:var(--blue-pale); color:var(--blue-mid); border:1px solid var(--border-blue); }
+.edu-icon { font-size:2.2rem; margin-bottom:1rem; }
+.edu-degree { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:700; color:var(--blue-deep); margin-bottom:0.3rem; line-height:1.2; }
+.edu-uni { font-size:0.85rem; font-weight:500; color:var(--blue-mid); margin-bottom:0.3rem; }
+.edu-year { font-size:0.78rem; color:var(--text-soft); margin-bottom:1rem; }
+.gpa-box {
+  background:var(--blue-mist); border:1px solid var(--border-blue);
+  border-radius:10px; padding:0.7rem 1rem; display:flex; align-items:center; gap:0.8rem;
+}
+.gpa-num { font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-weight:700; color:var(--blue-deep); line-height:1; }
+.gpa-label { font-size:0.7rem; color:var(--text-soft); text-transform:uppercase; letter-spacing:0.08em; }
+.gpa-stars { font-size:0.8rem; margin-top:0.1rem; color:#f59e0b; }
+
+/* CONTACT */
+.contact-bg { background:var(--off-white); }
+.contact-card {
+  background:white; border:1px solid var(--border); border-radius:24px;
+  overflow:hidden; box-shadow:var(--shadow-lg);
+  display:grid; grid-template-columns:1fr 1.4fr;
+}
+.contact-left {
+  background:linear-gradient(160deg,var(--blue-deep) 0%,var(--blue-mid) 100%);
+  padding:3.5rem 2.5rem; position:relative; overflow:hidden;
+}
+.contact-left::before {
+  content:''; position:absolute; width:280px; height:280px;
+  border-radius:50%; border:1px solid rgba(255,255,255,0.1); bottom:-80px; right:-80px;
+}
+.contact-left-title { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:700; color:white; margin-bottom:0.8rem; position:relative; z-index:1; }
+.contact-left-sub { font-size:0.9rem; color:rgba(255,255,255,0.7); margin-bottom:2.5rem; line-height:1.7; position:relative; z-index:1; }
+.contact-item { display:flex; align-items:center; gap:0.9rem; margin-bottom:1.2rem; position:relative; z-index:1; }
+.contact-item-icon {
+  width:36px; height:36px; border-radius:9px;
+  background:rgba(255,255,255,0.12); display:flex; align-items:center;
+  justify-content:center; font-size:0.95rem; flex-shrink:0;
+}
+.contact-item-text { font-size:0.85rem; color:rgba(255,255,255,0.85); }
+.contact-item-text strong { display:block; color:white; font-size:0.75rem; letter-spacing:0.06em; text-transform:uppercase; font-weight:600; margin-bottom:0.1rem; }
+.contact-right { padding:3.5rem 2.5rem; }
+.contact-right-title { font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-weight:700; color:var(--blue-deep); margin-bottom:0.5rem; }
+.contact-right-sub { font-size:0.88rem; color:var(--text-soft); margin-bottom:2rem; }
+.clinks { display:flex; flex-direction:column; gap:0.9rem; }
+.clink {
+  display:flex; align-items:center; gap:1rem; padding:1rem 1.2rem;
+  border:1px solid var(--border); border-radius:12px; text-decoration:none;
+  color:var(--text-dark); font-size:0.88rem; font-weight:500;
+  background:var(--off-white); transition:all 0.22s;
+}
+.clink:hover { border-color:var(--blue-light); background:var(--blue-mist); transform:translateX(5px); color:var(--blue-mid); }
+.clink-icon {
+  width:36px; height:36px; border-radius:9px; background:white;
+  border:1px solid var(--border); display:flex; align-items:center;
+  justify-content:center; font-size:1rem; flex-shrink:0;
+}
+.clink-sub { font-size:0.73rem; color:var(--text-soft); margin-top:0.1rem; }
+.clink-arr { margin-left:auto; color:var(--text-soft); transition:transform 0.2s; }
+.clink:hover .clink-arr { transform:translateX(4px); color:var(--blue-mid); }
+
+footer {
+  background:var(--blue-deep); color:rgba(255,255,255,0.5);
+  text-align:center; padding:1.8rem 6vw; font-size:0.78rem;
+}
+footer strong { color:rgba(255,255,255,0.85); }
+footer span { color:var(--blue-light); }
+
+@media (max-width:900px) {
+  .hero-inner,.about-wrap,.contact-card { grid-template-columns:1fr; }
+  .hero-card-side,.nav ul,.nav-cta { display:none; }
+  .edu-grid { grid-template-columns:1fr; }
+  .projects-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-monogram">D</div>
+    <span class="nav-name">Daneshwari.</span>
+  </div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+  <a href="#contact" class="btn nav-cta">Contact Me</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-circle-1"></div>
+  <div class="hero-circle-2"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag"><span></span>Open to Opportunities · Bangalore</div>
+      <h1>Daneshwari<br><em>S.</em></h1>
+      <p class="hero-role">Zoho Developer &nbsp;·&nbsp; MCA Student &nbsp;·&nbsp; CRM Specialist</p>
+      <p class="hero-desc">I build smart, efficient business solutions on the Zoho platform — from custom CRM workflows to polished e-commerce stores — while advancing my academic journey through an MCA at Bangalore University.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          Get in Touch
+        </a>
+        <a href="https://www.linkedin.com/in/daneshwari-s-35a2b92b3/" target="_blank" class="btn btn-outline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn ↗
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">7.8</div><div class="stat-label">BCA CGPA</div></div>
+        <div><div class="stat-num">3+</div><div class="stat-label">Zoho Products</div></div>
+        <div><div class="stat-num">3</div><div class="stat-label">Key Projects</div></div>
+      </div>
+    </div>
+    <div class="hero-card-side">
+      <div class="profile-card">
+        <div class="card-header">
+          <div class="card-avatar">D</div>
+          <div class="card-name">Daneshwari S.</div>
+          <div class="card-sub">Zoho Developer · Bangalore, India</div>
+        </div>
+        <div class="avail-badge"><span class="avail-dot"></span> Available for Opportunities</div>
+        <div class="card-body">
+          <div class="card-row">
+            <div class="card-row-icon">🎓</div>
+            <div><div class="card-row-label">Qualification</div><div class="card-row-value">BCA + MCA (pursuing)</div></div>
+          </div>
+          <div class="card-row">
+            <div class="card-row-icon">🏆</div>
+            <div><div class="card-row-label">BCA Grade</div><div class="card-row-value">7.8 / 10.0 CGPA</div></div>
+          </div>
+          <div class="card-row">
+            <div class="card-row-icon">💼</div>
+            <div><div class="card-row-label">Specialization</div><div class="card-row-value">Zoho Ecosystem</div></div>
+          </div>
+          <div class="card-row">
+            <div class="card-row-icon">📍</div>
+            <div><div class="card-row-label">Location</div><div class="card-row-value">Bangalore, India</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <p class="section-eyebrow">Who I Am</p>
+  <h2 class="section-title">About Me</h2>
+  <div class="stripe"></div>
+  <div class="about-wrap">
+    <div>
+      <p class="about-p">I'm <strong>Daneshwari S.</strong>, a dedicated Zoho Developer based in Bangalore with hands-on expertise across the Zoho product suite. I specialize in <strong>Zoho CRM customization, Zoho Creator, Zoho Flow, Zoho Sites, and Zoho Commerce</strong> — helping businesses streamline operations, automate workflows, and deliver seamless customer experiences.</p>
+      <p class="about-p">I hold a <strong>Bachelor of Computer Applications (BCA)</strong> from St. Francis De Sales College, Bangalore University with a CGPA of <strong>7.8 / 10.0</strong>, and am currently advancing my knowledge through an <strong>MCA</strong> — deepening my expertise in software engineering, data structures, and system design.</p>
+      <p class="about-p">Beyond the Zoho ecosystem, I have a solid foundation in <strong>Python, Java, and C</strong> — giving me the programming instincts to understand and build technical solutions with confidence.</p>
+      <div class="info-chips">
+        <span class="chip">🔧 Zoho CRM</span>
+        <span class="chip">🌐 Zoho Sites</span>
+        <span class="chip">🛒 Zoho Commerce</span>
+        <span class="chip">⚡ Zoho Flow</span>
+        <span class="chip">🐍 Python</span>
+        <span class="chip">⚙️ C Language</span>
+        <span class="chip">☕ Java</span>
+        <span class="chip">📍 Bangalore</span>
+      </div>
+    </div>
+    <div class="info-stack">
+      <div class="info-tile"><div class="tile-icon">👩‍💻</div><div><div class="tile-label">Current Role</div><div class="tile-value">Zoho Developer</div></div></div>
+      <div class="info-tile"><div class="tile-icon">🏢</div><div><div class="tile-label">Company</div><div class="tile-value">Sisesoft IT Solutions</div></div></div>
+      <div class="info-tile"><div class="tile-icon">🎓</div><div><div class="tile-label">Education</div><div class="tile-value">BCA + MCA (in progress)</div></div></div>
+      <div class="info-tile"><div class="tile-icon">🏅</div><div><div class="tile-label">BCA CGPA</div><div class="tile-value">7.8 / 10.0</div></div></div>
+      <div class="info-tile"><div class="tile-icon">📍</div><div><div class="tile-label">Location</div><div class="tile-value">Bangalore, Karnataka</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div id="skills" class="skills-bg">
+  <div class="section">
+    <p class="section-eyebrow">What I Work With</p>
+    <h2 class="section-title">Skills & Technologies</h2>
+    <div class="stripe"></div>
+    <p class="section-sub">A focused set of platforms and languages I use to build real business value.</p>
+    <div class="skills-grid">
+      <div class="skill-tile"><div class="sk-icon">🔧</div><div class="sk-name">Zoho CRM</div><div class="sk-cat">Core Platform</div><div class="sk-bar-bg"><div class="sk-bar" data-w="90"></div></div><div class="sk-pct">90%</div></div>
+      <div class="skill-tile"><div class="sk-icon">🌐</div><div class="sk-name">Zoho Sites</div><div class="sk-cat">Web Builder</div><div class="sk-bar-bg"><div class="sk-bar" data-w="85"></div></div><div class="sk-pct">85%</div></div>
+      <div class="skill-tile"><div class="sk-icon">🛒</div><div class="sk-name">Zoho Commerce</div><div class="sk-cat">E-Commerce</div><div class="sk-bar-bg"><div class="sk-bar" data-w="82"></div></div><div class="sk-pct">82%</div></div>
+      <div class="skill-tile"><div class="sk-icon">⚡</div><div class="sk-name">Zoho Flow</div><div class="sk-cat">Automation</div><div class="sk-bar-bg"><div class="sk-bar" data-w="80"></div></div><div class="sk-pct">80%</div></div>
+      <div class="skill-tile"><div class="sk-icon">🏗️</div><div class="sk-name">Zoho Creator</div><div class="sk-cat">App Builder</div><div class="sk-bar-bg"><div class="sk-bar" data-w="78"></div></div><div class="sk-pct">78%</div></div>
+      <div class="skill-tile"><div class="sk-icon">🐍</div><div class="sk-name">Python</div><div class="sk-cat">Programming</div><div class="sk-bar-bg"><div class="sk-bar" data-w="70"></div></div><div class="sk-pct">70%</div></div>
+      <div class="skill-tile"><div class="sk-icon">⚙️</div><div class="sk-name">C Language</div><div class="sk-cat">Programming</div><div class="sk-bar-bg"><div class="sk-bar" data-w="65"></div></div><div class="sk-pct">65%</div></div>
+      <div class="skill-tile"><div class="sk-icon">🔗</div><div class="sk-name">Zoho Integrations</div><div class="sk-cat">Ecosystem</div><div class="sk-bar-bg"><div class="sk-bar" data-w="88"></div></div><div class="sk-pct">88%</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+  <p class="section-eyebrow">Career</p>
+  <h2 class="section-title">Experience</h2>
+  <div class="stripe"></div>
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="exp-icon-wrap">💼</div>
+      <div>
+        <div class="exp-meta">Current Position · Bengaluru</div>
+        <div class="exp-title">Zoho Developer</div>
+        <div class="exp-company">Sisesoft IT Solutions, Bengaluru</div>
+        <div class="exp-desc">Delivered customized CRM solutions for insurance companies to enhance operational efficiency. Built and automated workflows and custom functions using Deluge scripting, reducing manual effort and improving process accuracy. Created and optimized forms for structured data management, ensuring seamless data capture and improved user experience. Built and optimized websites and e-commerce platforms using Zoho Sites and Zoho Commerce, improving user experience, boosting performance, and enabling scalable business growth.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">Zoho CRM</span>
+          <span class="exp-tag">Deluge Scripting</span>
+          <span class="exp-tag">Workflow Automation</span>
+          <span class="exp-tag">Zoho Sites</span>
+          <span class="exp-tag">Zoho Commerce</span>
+          <span class="exp-tag">Zoho Flow</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon-wrap">📚</div>
+      <div>
+        <div class="exp-meta">2024 – Present · Academics</div>
+        <div class="exp-title">MCA Scholar</div>
+        <div class="exp-company">Bangalore University</div>
+        <div class="exp-desc">Pursuing a Master of Computer Applications to deepen expertise in software engineering, data structures, algorithms, and system design — complementing hands-on professional work with strong theoretical grounding.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">Software Engineering</span>
+          <span class="exp-tag">Data Structures</span>
+          <span class="exp-tag">Algorithms</span>
+          <span class="exp-tag">System Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<div id="projects" class="projects-bg">
+  <div class="section">
+    <p class="section-eyebrow">What I've Built</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="stripe"></div>
+    <p class="section-sub">A selection of real-world solutions crafted across the Zoho ecosystem.</p>
+
+    <div class="projects-grid">
+
+      <!-- Project 1: Contract Management -->
+      <div class="project-card">
+        <div class="project-card-banner"></div>
+        <div class="project-card-body">
+          <div class="project-type-badge crm">⚙️ Zoho CRM</div>
+          <div class="project-icon-row">
+            <div class="project-icon blue-bg">📝</div>
+            <div>
+              <div class="project-title">Contract Management Solution</div>
+              <div class="project-company">Zoho CRM · Zoho Writer · Zoho Sign</div>
+            </div>
+          </div>
+          <p class="project-desc">A fully automated contract lifecycle management system built within Zoho CRM, streamlining the entire journey from contract creation to multi-party digital signing.</p>
+          <div class="project-features">
+            <div class="project-feature">
+              <div class="project-feature-dot"></div>
+              <span>Integrated Zoho Writer to generate and live-preview contract documents directly from CRM records</span>
+            </div>
+            <div class="project-feature">
+              <div class="project-feature-dot"></div>
+              <span>Enabled merge-and-send functionality for dispatching documents for digital signatures via Zoho Sign</span>
+            </div>
+            <div class="project-feature">
+              <div class="project-feature-dot"></div>
+              <span>Implemented multi-level signing workflows for primary, secondary, and owner stakeholders</span>
+            </div>
+            <div class="project-feature">
+              <div class="project-feature-dot"></div>
+              <span>Built contract-based workflows improving process efficiency and real-time tracking</span>
+            </div>
+          </div>
+          <div class="project-tags">
+            <span class="project-tag blue">Zoho CRM</span>
+            <span class="project-tag blue">Zoho Writer</span>
+            <span class="project-tag blue">Zoho Sign</span>
+            <span class="project-tag blue">Deluge Scripting</span>
+            <span class="project-tag blue">Workflow Automation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: Construction Materials E-Commerce -->
+      <div class="project-card">
+        <div class="project-card-banner green"></div>
+        <div class="project-card-body">
+          <div class="project-type-badge commerce">🛒 Zoho Commerce</div>
+          <div class="project-icon-row">
+            <div class="project-icon green-bg">🏗️</div>
+            <div>
+              <div class="project-title">Construction Materials B2C Store</div>
+              <div class="project-company">Zoho Commerce · Zoho CRM · Zoho Inventory</div>
+            </div>
+          </div>
+          <p class="project-desc">An end-to-end B2C e-commerce platform for a construction materials retailer, built on Zoho Commerce with deep CRM and inventory integrations for scalable operations.</p>
+          <div class="project-features">
+            <div class="project-feature">
+              <div class="project-feature-dot green"></div>
+              <span>Structured product catalog management for a wide SKU range of construction materials</span>
+            </div>
+            <div class="project-feature">
+              <div class="project-feature-dot green"></div>
+              <span>Real-time inventory tracking integrated with Zoho Inventory to prevent overselling</span>
+            </div>
+            <div class="project-feature">
+              <div class="project-feature-dot green"></div>
+              <span>Payment gateway integration with automated order confirmation and invoice generation</span>
+            </div>
+            <div class="project-feature">
+              <div class="project-feature-dot green"></div>
+              <span>CRM workflows and order automation for streamlined fulfilment and customer follow-ups</span>
+            </div>
+          </div>
+          <div class="project-tags">
+            <span class="project-tag green">Zoho Commerce</span>
+            <span class="project-tag green">Zoho CRM</span>
+            <span class="project-tag green">Zoho Inventory</span>
+            <span class="project-tag green">Payment Integration</span>
+            <span class="project-tag green">Order Automation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3: Women's Fashion E-Commerce -->
+      <div class="project-card">
+        <div class="project-card-banner indigo"></div>
+        <div class="project-card-body">
+          <div class="project-type-badge commerce-fashion">👗 Zoho Commerce</div>
+          <div class="project-icon-row">
+            <div class="project-icon purple-bg">👗</div>
+            <div>
+              <div class="project-title">Women's Fashion Retail Platform</div>
+              <div class="project-company">Zoho Commerce · Zoho CRM · Zoho Sites</div>
+            </div>
+          </div>
+          <p class="project-desc">A customer-focused B2C fashion storefront for a women's clothing brand, combining a visually rich Zoho Commerce store with CRM-powered personalization and automated order workflows.</p>
+          <div class="project-features">
+            <div class="project-feature">
+              <div class="project-feature-dot purple"></div>
+              <span>Responsive, customer-centric storefront design optimized for mobile shopping experiences</span>
+            </div>
+            <div class="project-feature">
+              <div class="project-feature-dot purple"></div>
+              <span>Product catalog management with variant support for sizes, colors, and collections</span>
+            </div>
+            <div class="project-feature">
+              <div class="project-feature-dot purple"></div>
+              <span>Integrated payment processing with automated order tracking and customer notifications</span>
+            </div>
+            <div class="project-feature">
+              <div class="project-feature-dot purple"></div>
+              <span>CRM workflow automation for customer retention, re-engagement, and post-purchase follow-ups</span>
+            </div>
+          </div>
+          <div class="project-tags">
+            <span class="project-tag purple">Zoho Commerce</span>
+            <span class="project-tag purple">Zoho CRM</span>
+            <span class="project-tag purple">Zoho Sites</span>
+            <span class="project-tag purple">Payment Integration</span>
+            <span class="project-tag purple">CRM Workflows</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<section id="education" class="section">
+  <p class="section-eyebrow">Academic Background</p>
+  <h2 class="section-title">Education</h2>
+  <div class="stripe"></div>
+  <div class="edu-grid">
+    <div class="edu-card featured">
+      <div class="edu-badge done">✓ Completed</div>
+      <div class="edu-icon">🎓</div>
+      <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+      <div class="edu-uni">St. Francis De Sales College · Bangalore University</div>
+      <div class="edu-year">Completed · Bangalore, Karnataka</div>
+      <div class="gpa-box">
+        <div class="gpa-num">7.8</div>
+        <div>
+          <div class="gpa-label">CGPA / 10.0</div>
+          <div class="gpa-stars">★★★★☆</div>
+        </div>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-badge ongoing">⟳ In Progress</div>
+      <div class="edu-icon">📘</div>
+      <div class="edu-degree">Master of Computer Applications (MCA)</div>
+      <div class="edu-uni">Bangalore University</div>
+      <div class="edu-year">2024 – Present · Bangalore, Karnataka</div>
+      <p style="font-size:0.85rem;color:var(--text-soft);margin-top:0.8rem;line-height:1.7;">Advancing expertise in computer science, software engineering, and applied computing — building on a strong BCA foundation with hands-on professional experience.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact" class="contact-bg">
+  <div class="section">
+    <p class="section-eyebrow">Get in Touch</p>
+    <h2 class="section-title">Let's Connect</h2>
+    <div class="stripe"></div>
+    <div class="contact-card">
+      <div class="contact-left">
+        <div class="contact-left-title">Open to Conversations</div>
+        <div class="contact-left-sub">Whether it's Zoho development, collaboration opportunities, or a professional connection — I'd love to hear from you.</div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text"><strong>Location</strong>Bangalore, Karnataka, India</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">💼</div>
+          <div class="contact-item-text"><strong>Role</strong>Zoho Developer · Sisesoft IT Solutions</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div class="contact-item-text"><strong>Phone</strong>+91 93808 20906</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🎓</div>
+          <div class="contact-item-text"><strong>Studying</strong>MCA · Bangalore University</div>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="contact-right-title">Reach Out</div>
+        <div class="contact-right-sub">Connect on the platforms below — I typically respond within 24 hours.</div>
+        <div class="clinks">
+          <a href="https://www.linkedin.com/in/daneshwari-s-35a2b92b3/" target="_blank" class="clink">
+            <div class="clink-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0a66c2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+            <div><div style="font-weight:600">LinkedIn Profile</div><div class="clink-sub">linkedin.com/in/daneshwari-s-35a2b92b3</div></div>
+            <span class="clink-arr">→</span>
+          </a>
+          <a href="mailto:kas.danu2004@gmail.com" class="clink">
+            <div class="clink-icon">📧</div>
+            <div><div style="font-weight:600">Email</div><div class="clink-sub">kas.danu2004@gmail.com</div></div>
+            <span class="clink-arr">→</span>
+          </a>
+          <div class="clink" style="cursor:default">
+            <div class="clink-icon">📍</div>
+            <div><div style="font-weight:600">Location</div><div class="clink-sub">Bangalore, Karnataka, India</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Designed with care &nbsp;·&nbsp; <strong>Daneshwari S.</strong> &nbsp;·&nbsp; <span>© 2025</span>
+</footer>
+
+<script>
+  // Animate skill bars
+  const skillObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.sk-bar').forEach(b => { b.style.width = b.dataset.w + '%'; });
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('#skills').forEach(el => skillObs.observe(el));
+
+  // Fade-in cards on scroll
+  const fadeEls = document.querySelectorAll('.skill-tile, .exp-card, .edu-card, .info-tile, .project-card');
+  const fadeObs = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const delay = parseInt(entry.target.dataset.di || 0) * 80;
+        setTimeout(() => {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = entry.target.classList.contains('info-tile') ? 'translateX(0)' : 'translateY(0)';
+        }, delay);
+        fadeObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  fadeEls.forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = el.classList.contains('info-tile') ? 'translateX(-12px)' : 'translateY(18px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, border-color 0.25s, box-shadow 0.25s';
+    el.dataset.di = i % 5;
+    fadeObs.observe(el);
+  });
+</script>
+</body>
+</html>
